@@ -14,6 +14,7 @@ import {
   Waves,
   X,
 } from "lucide-react";
+import DatePickerField from "@/app/admin92/contabilidad/components/DatePickerField";
 import {
   dayShortLabel,
   mondayOfWeek,
@@ -191,12 +192,13 @@ export default function ErpDayForm({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      if (document.querySelector('[role="dialog"][aria-label="Elegir fecha"]')) return;
       if (saving) return;
       event.preventDefault();
       onClose();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
   }, [onClose, saving]);
 
   const workTotal = sumWorkHours(draft.work);
@@ -436,12 +438,14 @@ export default function ErpDayForm({
         </div>
         <label className="text-xs font-medium text-slate-600">
           Fecha
-          <input
-            type="date"
-            value={selectedDate}
-            onChange={(e) => onSelectedDateChange(e.target.value)}
-            className="mt-1 block rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm"
-          />
+          <span className="mt-1 block">
+            <DatePickerField
+              value={selectedDate}
+              onChange={onSelectedDateChange}
+              aria-label="Fecha"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow-sm"
+            />
+          </span>
         </label>
       </div>
 
