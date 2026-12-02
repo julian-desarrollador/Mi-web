@@ -244,9 +244,6 @@ export default function MonthCalendar({
                           }
                         >
                           <BellRing aria-hidden className="h-2.5 w-2.5 shrink-0" />
-                          {dot.fechaRecordatorio
-                            ? dot.fechaRecordatorio.slice(5).split("-").reverse().join("/")
-                            : null}
                         </span>
                       )}
                       {cuotaTimersOpen && (
