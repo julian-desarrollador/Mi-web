@@ -30,9 +30,9 @@ const VARIANTS = {
     switchOn: "bg-amber-500",
     pendingText: "text-amber-700",
     checkbox: "text-amber-600",
-    confirmBox: "border-amber-200 bg-amber-50/60",
+    confirmBox: "border-amber-300 bg-amber-50",
     confirmTitle: "text-amber-900",
-    confirmButton: "bg-amber-600",
+    confirmButton: "bg-amber-700 hover:bg-amber-800",
   },
   mejora: {
     flagOffTitle: "Marcar la cuota con borde cian",
@@ -47,9 +47,9 @@ const VARIANTS = {
     switchOn: "bg-cyan-600",
     pendingText: "text-cyan-700",
     checkbox: "text-cyan-600",
-    confirmBox: "border-cyan-200 bg-cyan-50/60",
+    confirmBox: "border-cyan-300 bg-cyan-50",
     confirmTitle: "text-cyan-900",
-    confirmButton: "bg-cyan-600",
+    confirmButton: "bg-cyan-700 hover:bg-cyan-800",
   },
 } as const;
 
@@ -253,16 +253,16 @@ export default function CuotaTareasSection({
     "rounded px-1 py-0.5 text-xs font-medium border border-transparent hover:border-slate-200 hover:bg-white";
 
   return (
-    <div role="tabpanel" className="border-t border-slate-100 px-3 py-2.5">
+    <div role="tabpanel" className="border-t border-slate-200 px-4 py-2.5">
       {/* Tareas: lista tipo checklist, fechas como texto debajo */}
       <div>
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
             {v.listTitle}
           </p>
           <div className="flex items-center gap-3">
             {tasks.length > 0 ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 {pendingCount > 0 ? (
                   <span className={`font-semibold ${v.pendingText}`}>
                     {pendingCount} {pendingCount === 1 ? "pendiente" : "pendientes"}
@@ -283,7 +283,7 @@ export default function CuotaTareasSection({
               disabled={saving}
               onClick={() => void onPatch({ [fields.flag]: !flag })}
               title={flag ? v.flagOnTitle : v.flagOffTitle}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer disabled:opacity-50"
             >
               Borde
               <span
@@ -302,7 +302,7 @@ export default function CuotaTareasSection({
         </div>
 
         {tasks.length === 0 ? (
-          <p className="py-1 text-sm text-slate-400">{v.empty}</p>
+          <p className="py-1 text-sm text-slate-500">{v.empty}</p>
         ) : (
           <ul className="-mx-1.5">
             {tasksSorted.map((t) => (
@@ -318,7 +318,7 @@ export default function CuotaTareasSection({
                   disabled={saving}
                   onChange={() => handleToggleTask(t.id)}
                   aria-label={t.done ? "Marcar pendiente" : "Marcar entregada"}
-                  className={`mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 cursor-pointer ${v.checkbox}`}
+                  className={`mt-1.5 h-4 w-4 shrink-0 rounded border-slate-400 cursor-pointer ${v.checkbox}`}
                 />
                 <div className="min-w-0 flex-1">
                   <input
@@ -342,10 +342,10 @@ export default function CuotaTareasSection({
                     title="Texto de la tarea"
                     aria-label="Texto de la tarea"
                     className={`w-full rounded border border-transparent bg-transparent px-1 py-0.5 text-sm outline-none focus:border-slate-300 focus:bg-white disabled:opacity-50 ${
-                      t.done ? "text-slate-400 line-through" : "font-medium text-slate-900"
+                      t.done ? "text-slate-500 line-through decoration-slate-400" : "font-medium text-slate-900"
                     }`}
                   />
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-1 text-xs text-slate-500">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-1 text-xs text-slate-600">
                     <span className="inline-flex items-center">
                       {v.createdLabel}
                       <DatePickerField
@@ -361,7 +361,7 @@ export default function CuotaTareasSection({
                         }}
                         title={v.createdTitle}
                         aria-label={v.createdTitle}
-                        className={`${inlineDateClass} text-slate-600`}
+                        className={`${inlineDateClass} text-slate-700`}
                       />
                     </span>
                     {t.done ? (
@@ -385,7 +385,7 @@ export default function CuotaTareasSection({
                       </span>
                     ) : null}
                     {t.fueraColaActiva ? (
-                      <span className="inline-flex items-center gap-1.5 text-slate-400">
+                      <span className="inline-flex items-center gap-1.5 text-slate-500">
                         Fuera de la cola
                         <button
                           type="button"
@@ -404,7 +404,7 @@ export default function CuotaTareasSection({
                   type="button"
                   disabled={saving}
                   onClick={() => setTaskPendingDelete(t)}
-                  className="mt-1 shrink-0 rounded p-1 text-slate-300 opacity-0 transition-opacity hover:text-red-600 focus:opacity-100 group-hover:opacity-100 cursor-pointer"
+                  className="mt-1 shrink-0 rounded p-1 text-slate-400 opacity-0 transition-opacity hover:text-red-600 focus:opacity-100 group-hover:opacity-100 cursor-pointer"
                   aria-label="Eliminar tarea"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -424,14 +424,14 @@ export default function CuotaTareasSection({
                 onChange={(ymd) =>
                   setPendingTaskComplete((prev) => (prev ? { ...prev, fecha: ymd } : prev))
                 }
-                className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800"
               />
               <span className="flex-1" />
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => setPendingTaskComplete(null)}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 cursor-pointer"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
               >
                 Cancelar
               </button>
@@ -449,7 +449,7 @@ export default function CuotaTareasSection({
 
         {/* Agregar tarea: una sola línea, la fecha queda chica a la derecha */}
         <div className="mt-2 flex items-center gap-2 rounded-lg border border-dashed border-slate-300 px-2 py-1">
-          <Plus className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+          <Plus className="h-4 w-4 shrink-0 text-slate-500" aria-hidden />
           <input
             type="text"
             value={newTaskText}
@@ -463,7 +463,7 @@ export default function CuotaTareasSection({
             placeholder={v.placeholder}
             disabled={saving}
             aria-label={v.newAria}
-            className="min-w-0 flex-1 border-0 bg-transparent py-1 text-sm text-slate-900 outline-none placeholder:text-slate-400"
+            className="min-w-0 flex-1 border-0 bg-transparent py-1 text-sm text-slate-900 outline-none placeholder:text-slate-500"
           />
           <DatePickerField
             value={newTaskDate}
@@ -471,14 +471,14 @@ export default function CuotaTareasSection({
             onChange={setNewTaskDate}
             title={v.createdTitle}
             aria-label={v.createdTitle}
-            className={`${inlineDateClass} shrink-0 text-slate-500`}
+            className={`${inlineDateClass} shrink-0 text-slate-600`}
           />
           {newTaskText.trim() ? (
             <button
               type="button"
               disabled={saving}
               onClick={handleAddTask}
-              className="shrink-0 rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+              className={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold text-white cursor-pointer disabled:opacity-50 ${v.confirmButton}`}
             >
               Agregar
             </button>

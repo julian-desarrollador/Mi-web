@@ -27,6 +27,7 @@ import CuotaCalendarDot from "@/app/admin92/contabilidad/components/CuotaCalenda
 import CuotaOperativaPanel from "@/app/admin92/contabilidad/components/CuotaOperativaPanel";
 import CuotaNotaEditor from "@/app/admin92/contabilidad/components/CuotaNotaEditor";
 import CuotasDelMesPanel from "@/app/admin92/contabilidad/components/CuotasDelMesPanel";
+import PasarCuotaMesSiguiente from "@/app/admin92/contabilidad/components/PasarCuotaMesSiguiente";
 import { computeCobranzaKpis } from "@/app/admin92/contabilidad/lib/cobranza";
 import RealContableResumen, {
   type RealContableRecord,
@@ -34,6 +35,7 @@ import RealContableResumen, {
 import { buildCalendarMarkers } from "@/app/admin92/contabilidad/lib/calendarMarkers";
 import {
   CUOTA_ESTADO_LABEL,
+  cuotaBtn,
   cuotaEstadoStyles,
   getCuotaEstado,
 } from "@/app/admin92/contabilidad/lib/cuotaEstilos";
@@ -699,13 +701,13 @@ export default function CuotaCalendarioModal({ cobroId, dueDate, onClose, onChan
                     <div
                       key={c.id}
                       id={`modal-cuota-${c.id}`}
-                      className={`rounded-xl border p-3 ${est.card} ${
-                        isFocused ? "ring-2 ring-amber-400 border-amber-300" : ""
+                      className={`rounded-xl p-4 ${est.card} ${
+                        isFocused ? "ring-2 ring-amber-500" : ""
                       }`}
                     >
                       {/* Cabecera: quién, cuánto y en qué estado; fechas en una línea */}
                       <div className="flex items-start gap-3">
-                        <span className="mt-1 shrink-0">
+                        <span className="mt-1.5 shrink-0">
                           <CuotaCalendarDot
                             estado={estado}
                             border={border}
@@ -716,19 +718,19 @@ export default function CuotaCalendarioModal({ cobroId, dueDate, onClose, onChan
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="truncate text-base font-semibold text-slate-950">
+                            <span className="truncate text-base font-semibold text-slate-900">
                               {c.clientName}
                             </span>
                             {c.servicio ? (
-                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                              <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
                                 {c.servicio}
                               </span>
                             ) : null}
                           </div>
                           {cuotaDescripcion(c) ? (
-                            <p className="mt-0.5 text-sm text-slate-600">{cuotaDescripcion(c)}</p>
+                            <p className="mt-0.5 text-sm text-slate-700">{cuotaDescripcion(c)}</p>
                           ) : null}
-                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
                             <span
                               className={`rounded-full px-2 py-0.5 font-semibold ${est.badge}`}
                             >
@@ -740,36 +742,29 @@ export default function CuotaCalendarioModal({ cobroId, dueDate, onClose, onChan
                             ) : null}
                           </p>
                         </div>
-                        <span className={`shrink-0 text-base font-bold tabular-nums ${est.amount}`}>
+                        <span className={`shrink-0 text-lg font-bold tabular-nums ${est.amount}`}>
                           {formatCurrency(c.amount)}
                         </span>
                       </div>
-                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => markPaid(c)}
+                          className={c.paid ? cuotaBtn.secondary : cuotaBtn.primary}
+                        >
+                          {c.paid ? "Marcar pendiente" : "Marcar pagada"}
+                        </button>
                         {!c.paid ? (
                           <button
                             type="button"
                             onClick={() => markRecordatorio(c, !c.recordatorioEnviado)}
                             aria-pressed={Boolean(c.recordatorioEnviado)}
-                            className={`inline-flex cursor-pointer items-center rounded-lg border px-2.5 py-1 text-xs font-medium ${
-                              c.recordatorioEnviado
-                                ? "border-blue-500 bg-blue-100 text-blue-800"
-                                : "border-slate-300 bg-white text-slate-600"
-                            }`}
+                            className={c.recordatorioEnviado ? cuotaBtn.activeBlue : cuotaBtn.secondary}
                           >
                             {c.recordatorioEnviado ? "Recordada" : "Marcar recordada"}
                           </button>
                         ) : null}
-                        <button
-                          type="button"
-                          onClick={() => markPaid(c)}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                            c.paid
-                              ? "border-slate-300 bg-white text-slate-600"
-                              : "border-green-300 bg-green-50 text-green-800"
-                          }`}
-                        >
-                          {c.paid ? "Marcar pendiente" : "Marcar pagada"}
-                        </button>
+                        <PasarCuotaMesSiguiente cobro={c} cobros={cobros} onDone={handleSaved} />
                       </div>
                       {!c.paid && c.recordatorioEnviado ? (
                         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -784,7 +779,7 @@ export default function CuotaCalendarioModal({ cobroId, dueDate, onClose, onChan
                               if (!ymd || ymd === c.fechaRecordatorio) return;
                               setFechaRecordatorio(c.id, ymd);
                             }}
-                            className="rounded border border-slate-200 bg-white px-1.5 py-1 text-[11px] text-slate-900"
+                            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800"
                           />
                               <input
                                 type="time"
@@ -801,12 +796,12 @@ export default function CuotaCalendarioModal({ cobroId, dueDate, onClose, onChan
                                   if (!next || next === c.horaRecordatorio) return;
                                   setHoraRecordatorio(c.id, next.slice(0, 5));
                                 }}
-                                className="rounded border border-slate-200 bg-white px-1.5 py-1 text-[11px] text-slate-700"
+                                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800"
                               />
                         </div>
                       ) : null}
                       {c.recordatorioEnviado ? (
-                        <p className="mt-1 text-[11px] leading-tight text-slate-500">
+                        <p className="mt-1.5 text-xs leading-tight text-slate-600">
                           {recordatorioLabel(c.fechaRecordatorio, c.horaRecordatorio)}
                         </p>
                       ) : null}

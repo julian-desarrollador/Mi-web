@@ -59,23 +59,23 @@ export default function CuotaNotaEditor({ cobroId, notes, onSaved, compact }: Pr
           onChange={(e) => setDraft(e.target.value)}
           rows={2}
           placeholder="Nota sobre esta cuota..."
-          className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#84b9ed] focus:border-transparent resize-y"
+          className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-[#4a7fb8] focus:border-transparent resize-y"
           autoFocus
         />
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p className="text-xs font-medium text-red-700">{error}</p>}
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="rounded-lg bg-[#84b9ed] px-2.5 py-1 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+            className="rounded-lg border border-[#3b6a9c] bg-[#3b6a9c] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2f5680] cursor-pointer disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar nota"}
           </button>
           <button
             type="button"
             onClick={closeEditor}
-            className="rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 cursor-pointer"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             Cancelar
           </button>
@@ -87,7 +87,7 @@ export default function CuotaNotaEditor({ cobroId, notes, onSaved, compact }: Pr
   if (notes?.trim()) {
     return (
       <div className={`${compact ? "mt-2" : "mt-1.5"}`}>
-        <div className="rounded-lg border border-amber-200/80 bg-amber-50/50 px-2.5 py-2 text-xs text-slate-700">
+        <div className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs text-slate-800">
           <div className="flex items-start gap-1.5">
             <StickyNote className="h-3.5 w-3.5 shrink-0 text-amber-600 mt-0.5" aria-hidden />
             <p className="whitespace-pre-wrap flex-1">{notes}</p>
@@ -96,7 +96,7 @@ export default function CuotaNotaEditor({ cobroId, notes, onSaved, compact }: Pr
         <button
           type="button"
           onClick={openEditor}
-          className="mt-1 text-xs font-medium text-[#4a7fb8] hover:underline cursor-pointer"
+          className="mt-1 text-xs font-semibold text-[#3b6a9c] hover:underline cursor-pointer"
         >
           Editar nota
         </button>
@@ -108,8 +108,8 @@ export default function CuotaNotaEditor({ cobroId, notes, onSaved, compact }: Pr
     <button
       type="button"
       onClick={openEditor}
-      className={`inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#4a7fb8] cursor-pointer ${
-        compact ? "mt-2" : "mt-1"
+      className={`inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#3b6a9c] cursor-pointer ${
+        compact ? "mt-3" : "mt-1"
       }`}
     >
       <StickyNote className="h-3.5 w-3.5" aria-hidden />

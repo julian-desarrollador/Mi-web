@@ -8,6 +8,7 @@ import ChambaToggle from "@/app/admin92/contabilidad/components/ChambaToggle";
 import ConfirmarPagoCobro from "@/app/admin92/contabilidad/components/ConfirmarPagoCobro";
 import CuotaSelect from "@/app/admin92/contabilidad/components/CuotaSelect";
 import DatePickerField from "@/app/admin92/contabilidad/components/DatePickerField";
+import { dueDateInMonth } from "@/app/admin92/contabilidad/lib/pasarMes";
 import {
   formatLocalDate,
   formatMonthLabel,
@@ -82,13 +83,6 @@ function todayLocalYmd(): string {
 function currentMonthKey(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-}
-
-function dueDateInMonth(dueDate: string, targetYm: string): string {
-  const day = Number(dueDate.slice(8, 10));
-  const [y, m] = targetYm.split("-").map(Number);
-  const last = new Date(y, m, 0).getDate();
-  return `${targetYm}-${String(Math.min(day, last)).padStart(2, "0")}`;
 }
 
 async function readError(res: Response, fallback: string): Promise<string | null> {

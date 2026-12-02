@@ -55,6 +55,7 @@ import {
 } from "@/app/admin92/contabilidad/lib/cuotaOperativa";
 import {
   CUOTA_ESTADO_LABEL,
+  cuotaBtn,
   cuotaEstadoStyles,
   getCuotaEstado,
 } from "@/app/admin92/contabilidad/lib/cuotaEstilos";
@@ -2221,15 +2222,15 @@ function Admin92PageContent() {
                             key={c.id}
                             id={`cuota-row-${c.id}`}
                             data-cuota-block={c.id}
-                            className={`rounded-xl border p-3 ${est.card} ${
-                              isFocused ? "ring-2 ring-amber-400 border-amber-300" : ""
+                            className={`rounded-xl p-4 ${est.card} ${
+                              isFocused ? "ring-2 ring-amber-500" : ""
                             }`}
                           >
                             <div className="flex items-start justify-between gap-2">
-                              <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${est.badge}`}>
+                              <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${est.badge}`}>
                                 {CUOTA_ESTADO_LABEL[estado]}
                               </span>
-                              <span className={`text-sm font-semibold ${est.amount}`}>{formatCurrency(c.amount)}</span>
+                              <span className={`text-lg font-bold tabular-nums ${est.amount}`}>{formatCurrency(c.amount)}</span>
                             </div>
                             <input
                               type="text"
@@ -2241,11 +2242,11 @@ function Admin92PageContent() {
                               }}
                               title="Descripción de la cuota"
                               aria-label="Descripción de la cuota"
-                              className="mt-2 w-full rounded border border-slate-200 bg-white px-2 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-[#84b9ed] focus:ring-1 focus:ring-[#84b9ed]/30"
+                              className="mt-2 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-[#4a7fb8] focus:ring-1 focus:ring-[#4a7fb8]"
                             />
-                            <div className="text-xs text-slate-500 mt-1">
+                            <div className="text-xs text-slate-600 mt-1.5">
                               {c.servicio ? (
-                                <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 mr-1.5">
+                                <span className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 mr-1.5">
                                   {c.servicio}
                                 </span>
                               ) : null}
@@ -2258,14 +2259,21 @@ function Admin92PageContent() {
                                     onChange={(ymd) => void handleFechaCobroChange(c, ymd)}
                                     title="Fecha de cobro"
                                     aria-label="Fecha de cobro"
-                                    className="rounded border border-green-200 bg-green-50 px-1 py-0.5 text-[11px] text-green-800 align-middle"
+                                    className="rounded-md border border-green-600 bg-white px-1.5 py-0.5 text-[11px] font-medium text-green-700 align-middle"
                                   />
                                 </>
                               )}
                               {" · "}
                               {c.origen === "suscripcion_mp" ? "Suscripción MP" : "Manual"}
                             </div>
-                            <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <div className="mt-3 flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleTogglePaid(c)}
+                                className={c.paid ? cuotaBtn.secondary : cuotaBtn.primary}
+                              >
+                                {c.paid ? "Marcar pendiente" : "Marcar pagada"}
+                              </button>
                               {!c.paid && (
                                 <button
                                   type="button"
@@ -2275,27 +2283,12 @@ function Admin92PageContent() {
                                       ? "Quitar recordatorio enviado"
                                       : "Marcar recordatorio enviado"
                                   }
-                                  className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                                    c.recordatorioEnviado
-                                      ? "border-blue-500 bg-blue-100 text-blue-800"
-                                      : "border-slate-300 bg-white text-slate-600"
-                                  }`}
+                                  className={c.recordatorioEnviado ? cuotaBtn.activeBlue : cuotaBtn.secondary}
                                 >
                                   {c.recordatorioEnviado ? <Check className="w-3.5 h-3.5" /> : null}
                                   {c.recordatorioEnviado ? "Recordado" : "Marcar recordado"}
                                 </button>
                               )}
-                              <button
-                                type="button"
-                                onClick={() => handleTogglePaid(c)}
-                                className={`rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer ${
-                                  c.paid
-                                    ? "border-slate-300 bg-white text-slate-600"
-                                    : "border-green-300 bg-green-50 text-green-800"
-                                }`}
-                              >
-                                {c.paid ? "Marcar pendiente" : "Marcar pagada"}
-                              </button>
                             </div>
                             <CuotaOperativaPanel
                               cobro={c}
